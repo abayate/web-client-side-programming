@@ -143,6 +143,10 @@ button:disabled { opacity: .55; cursor: wait; }
 .proposal-head { display: flex; gap: 12px; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; margin-bottom: 8px; }
 .proposal-head p { margin: 2px 0 0; font-size: 13px; }
 .proposal-actions { display: flex; gap: 8px; }
+.pending { border-color: var(--warn-ink); background: var(--warn-soft); }
+.pending-list { list-style: none; margin: 0; padding: 0; }
+.pending-list li { display: flex; gap: 12px; justify-content: space-between; align-items: center; flex-wrap: wrap; padding: 8px 0; border-top: 1px solid var(--warn-ink); }
+.pending-list .small { font-size: 12px; }
 .plan-meta { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
 .warnings { background: var(--warn-soft); color: var(--warn-ink); border-radius: 8px; padding: 8px 12px; font-size: 13px; margin-bottom: 10px; }
 .warnings p { margin: 2px 0; }

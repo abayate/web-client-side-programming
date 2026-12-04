@@ -6,7 +6,7 @@ const $ = (s) => document.querySelector(s);
 const STORE = 'studypilot.v1';
 const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
-const empty = () => ({ deadlines: [], plan: null, proposal: null, quiz: null, quizHistory: [], chat: [] });
+const empty = () => ({ deadlines: [], plan: null, proposal: null, quiz: null, quizHistory: [], pendingChanges: [], chat: [] });
 let state = load();
 let attachment = null; // { name, text } or { name, mimeType, data }
 let busy = false;
@@ -93,7 +93,8 @@ async function send(text) {
   if (!message && !attachment) return;
 
   const syllabus = attachment;
-  const history = state.chat.filter((m) => !m.error).slice(-12).map((m) => ({ role: m.role, text: m.text }));
+  // Attachment names go along so the server knows untrusted text is still in the context window.
+  const history = state.chat.filter((m) => !m.error).slice(-12).map((m) => ({ role: m.role, text: m.text, attachment: m.attachment }));
   state.chat.push({ role: 'user', text: message || 'Here is my syllabus.', attachment: syllabus?.name });
   clearAttachment();
   busy = true;
@@ -110,9 +111,11 @@ async function send(text) {
     const out = await res.json();
     if (!res.ok) throw new Error(out.error || `HTTP ${res.status}`);
     const hadQuiz = state.quiz?.id;
+    const hadPending = state.pendingChanges.length;
     Object.assign(state, out.state);
     state.chat.push({ role: 'model', text: out.reply, trace: out.trace });
-    if (out.trace.some((t) => t.tool === 'propose_study_plan' && t.ok)) showTab('plan');
+    if (state.pendingChanges.length > hadPending) showTab('deadlines');
+    else if (out.trace.some((t) => t.tool === 'propose_study_plan' && t.ok)) showTab('plan');
     else if (state.quiz && state.quiz.id !== hadQuiz) showTab('quiz');
     else if (out.trace.some((t) => t.tool === 'save_deadlines' && t.ok)) showTab('deadlines');
   } catch (e) {
@@ -169,9 +172,11 @@ function renderDeadlines() {
   const pane = $('#tab-deadlines');
   const list = state.deadlines;
   $('#countDeadlines').textContent = list.filter((d) => !d.done).length;
-  if (!list.length) { pane.innerHTML = '<p class="muted pad">No deadlines yet. Share a syllabus in the chat.</p>'; return; }
+  $('#pendingDot').hidden = !state.pendingChanges.length;
+  const pending = pendingHTML();
+  if (!list.length) { pane.innerHTML = pending + '<p class="muted pad">No deadlines yet. Share a syllabus in the chat.</p>'; return; }
 
-  pane.innerHTML = `<ul class="deadlines">${list.map((d) => {
+  pane.innerHTML = pending + `<ul class="deadlines">${list.map((d) => {
     const n = daysUntil(d.due);
     const when = n < 0 ? `${-n}d ago` : n === 0 ? 'today' : n === 1 ? 'tomorrow' : `in ${n}d`;
     const urgent = !d.done && n >= 0 && n <= 3 ? 'urgent' : '';
@@ -187,7 +192,43 @@ function renderDeadlines() {
   }).join('')}</ul>`;
 }
 
+// Changes the server held because they were requested while uploaded text was in
+// the agent's context. Nothing happens to the deadline until the student decides.
+function describeChange(p) {
+  return p.action === 'remove'
+    ? `Remove “${p.title}” (${p.course})`
+    : `Move “${p.title}” (${p.course}) from ${prettyDate(p.from)} to ${prettyDate(p.to)}`;
+}
+
+function pendingHTML() {
+  if (!state.pendingChanges.length) return '';
+  return `<div class="proposal pending">
+    <div class="proposal-head"><div><strong>Changes waiting for you</strong>
+      <p class="muted">The agent asked to change deadlines you already had while it was reading an uploaded file. Files can contain hidden or fake instructions, so check each one against your course page before applying it.</p></div></div>
+    <ul class="pending-list">${state.pendingChanges.map((p) => `
+      <li><div><div>${esc(describeChange(p))}</div><div class="muted small">Requested while reading: ${esc(p.source || 'an uploaded file')}</div></div>
+        <div class="proposal-actions"><button class="primary" data-apply="${esc(p.pid)}">Apply</button><button class="ghost" data-reject="${esc(p.pid)}">Reject</button></div></li>`).join('')}
+    </ul></div>`;
+}
+
 $('#tab-deadlines').addEventListener('click', (e) => {
+  const act = e.target.closest('[data-apply], [data-reject]');
+  if (act) {
+    const apply = 'apply' in act.dataset;
+    const pid = apply ? act.dataset.apply : act.dataset.reject;
+    const p = state.pendingChanges.find((x) => x.pid === pid);
+    if (!p) return;
+    state.pendingChanges = state.pendingChanges.filter((x) => x.pid !== pid);
+    const d = state.deadlines.find((x) => x.id === p.id);
+    if (apply && d) {
+      if (p.action === 'remove') state.deadlines = state.deadlines.filter((x) => x.id !== p.id);
+      else { d.due = p.to; state.deadlines.sort((a, b) => a.due.localeCompare(b.due)); }
+    }
+    state.chat.push({ role: 'user', text: `${apply ? '✅ Applied' : '❌ Rejected'}: ${describeChange(p)}.` });
+    save();
+    renderAll();
+    return;
+  }
   const del = e.target.closest('[data-del]');
   if (del) { state.deadlines = state.deadlines.filter((d) => d.id !== del.dataset.del); save(); renderAll(); }
 });
