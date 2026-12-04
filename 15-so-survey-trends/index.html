@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seven Years of Developers: Stack Overflow Survey Trends 2020–2026</title>
+<meta name="description" content="Web technologies, databases and AI in the Stack Overflow Developer Surveys, 2020–2026. Anthony Bayate, TECH 3500, Kean University.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<style>
+  :root{
+    --paper:#f6f3ec; --ink:#1c1b19; --muted:#6b675f; --rule:#d9d3c5; --card:#fffdf8;
+    --orange:#e8590c; --blue:#1f5fbf; --green:#2b8a3e; --plum:#862e9c; --gold:#c98a00; --teal:#0b7285; --grey:#8a857b;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  header{padding:64px 0 32px;border-bottom:2px solid var(--ink)}
+  .kicker{font:500 13px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--orange)}
+  h1{font:800 clamp(34px,5.5vw,60px)/1.05 Fraunces,serif;margin:12px 0 16px;letter-spacing:-.01em}
+  h2{font:600 32px/1.15 Fraunces,serif;margin:0 0 8px}
+  h3{font:600 17px/1.3 "IBM Plex Sans",sans-serif;margin:0 0 4px}
+  .lede{font-size:19px;max-width:720px;color:#33312d}
+  .byline{margin-top:20px;font-size:14px;color:var(--muted)}
+  nav{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--rule)}
+  nav .wrap{display:flex;gap:22px;overflow-x:auto;padding-top:12px;padding-bottom:12px}
+  nav a{font:500 13px "IBM Plex Mono",monospace;color:var(--ink);text-decoration:none;white-space:nowrap}
+  nav a:hover{color:var(--orange)}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;border-bottom:1px solid var(--rule)}
+  .kpi{padding:28px 20px 24px 0}
+  .kpi .num{font:800 46px/1 Fraunces,serif}
+  .kpi .lbl{font-size:14px;color:var(--muted);margin-top:8px;max-width:220px}
+  .kpi .delta{font:500 12px "IBM Plex Mono",monospace;margin-top:6px}
+  .up{color:var(--green)} .down{color:#c92a2a}
+  section{padding:56px 0;border-bottom:1px solid var(--rule)}
+  .sec-head{display:grid;grid-template-columns:90px 1fr;gap:16px;margin-bottom:24px}
+  .sec-num{font:800 64px/0.9 Fraunces,serif;color:var(--orange)}
+  .sec-head p{margin:4px 0 0;color:var(--muted);max-width:680px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  @media(max-width:820px){.grid2{grid-template-columns:1fr}.sec-head{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--rule);border-radius:4px;padding:20px}
+  .card .sub{font-size:13px;color:var(--muted);margin-bottom:12px}
+  .chart{position:relative;height:320px}
+  .chart.tall{height:380px}
+  .answer{margin-top:28px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  @media(max-width:820px){.answer{grid-template-columns:1fr}}
+  .answer h3{font:500 12px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;border-top:3px solid var(--ink);padding-top:10px;margin-bottom:8px}
+  .answer ul{margin:0;padding-left:18px} .answer li{margin-bottom:8px;font-size:15px}
+  b.n{font-family:"IBM Plex Mono",monospace;font-weight:500;background:#fff0e0;padding:0 3px}
+  .note{font-size:13px;color:var(--muted);margin-top:14px}
+  table{border-collapse:collapse;width:100%;font-size:14px}
+  th,td{text-align:right;padding:6px 8px;border-bottom:1px solid var(--rule)}
+  th:first-child,td:first-child{text-align:left}
+  th{font:500 12px "IBM Plex Mono",monospace;color:var(--muted)}
+  footer{padding:40px 0 64px;font-size:14px;color:var(--muted)}
+  footer a{color:var(--blue)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="kicker">Stack Overflow Developer Survey · 2020 → 2026</div>
+    <h1>Seven years of developers, in three shifts</h1>
+    <p class="lede">The web stack barely moved. Databases settled on PostgreSQL. AI went from absent in the survey to daily infrastructure. Every number here comes from Stack Overflow's published results.</p>
+    <div class="byline">Anthony Bayate · TECH 3500 Web Client-Side Programming · Kean University · December 2026</div>
+  </div>
+</header>
+
+<nav><div class="wrap">
+  <a href="#web">A · Web technologies</a>
+  <a href="#db">B · Databases</a>
+  <a href="#ai">C · AI</a>
+  <a href="#method">Method &amp; AI disclosure</a>
+</div></nav>
+
+<div class="wrap">
+  <div class="kpis">
+    <div class="kpi"><div class="num">43.8%</div><div class="lbl">use TypeScript (2026), up from 25.4% in 2020</div><div class="delta up">+18.4 pts</div></div>
+    <div class="kpi"><div class="num">57.9%</div><div class="lbl">use PostgreSQL (2026), up from 36.1% in 2020</div><div class="delta up">+21.8 pts</div></div>
+    <div class="kpi"><div class="num">19.7%</div><div class="lbl">use jQuery (2026), down from 43.3% in 2020</div><div class="delta down">−23.6 pts</div></div>
+    <div class="kpi"><div class="num">83%</div><div class="lbl">use at least one AI tool at work (2026); AI wasn't asked about before 2023</div><div class="delta up">vs 44% in 2023</div></div>
+  </div>
+</div>
+
+<!-- ============ A. WEB ============ -->
+<section id="web"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">A</div><div>
+    <h2>Web technologies: a stable core, a changing edge</h2>
+    <p>Share of respondents who did extensive development work with each technology in the past year.</p>
+  </div></div>
+
+  <div class="grid2">
+    <div class="card"><h3>Web frameworks &amp; technologies</h3><div class="sub">% of respondents · 2020–2026</div><div class="chart tall"><canvas id="webChart"></canvas></div></div>
+    <div class="card"><h3>Web languages</h3><div class="sub">% of respondents · 2020–2026</div><div class="chart tall"><canvas id="langChart"></canvas></div></div>
+  </div>
+  <div class="grid2" style="margin-top:24px">
+    <div class="card"><h3>The risers: Python backends and meta-frameworks</h3><div class="sub">% of respondents · first year each was surveyed → 2026</div><div class="chart"><canvas id="riseChart"></canvas></div></div>
+    <div class="card"><h3>2026: who wants to keep using it?</h3><div class="sub">"Admired" = used it and want to keep using it</div><div class="chart"><canvas id="admiredWebChart"></canvas></div></div>
+  </div>
+
+  <div class="answer">
+    <div><h3>Similarities</h3><ul>
+      <li>JavaScript was the most used language in every year: <b class="n">67.7%</b> in 2020, <b class="n">62.0%</b> in 2026. HTML/CSS stayed in the top three.</li>
+      <li>Node.js and React were the two most used web technologies almost every year. In 2026 they sit at <b class="n">46.4%</b> and <b class="n">41.5%</b>.</li>
+      <li>Angular, Vue, Django and Flask held steady in a 11–25% band the whole time.</li>
+    </ul></div>
+    <div><h3>Differences</h3><ul>
+      <li>jQuery fell by more than half, from <b class="n">43.3%</b> to <b class="n">19.7%</b>. Angular slid from <b class="n">25.1%</b> to <b class="n">16.0%</b>.</li>
+      <li>Next.js was first surveyed in 2022 at <b class="n">13.5%</b> and reached <b class="n">20.6%</b> by 2026, passing Express and Angular.</li>
+      <li>FastAPI grew almost fivefold, from <b class="n">3.9%</b> (2021) to <b class="n">18.5%</b>. Python now backs AI-adjacent web APIs.</li>
+    </ul></div>
+    <div><h3>Main trends</h3><ul>
+      <li><b>Typed JavaScript won.</b> TypeScript rose every year except one, from <b class="n">25.4%</b> to <b class="n">43.8%</b>.</li>
+      <li><b>Meta-frameworks over plain libraries:</b> Next.js, SvelteKit and Astro grew while jQuery and AngularJS faded.</li>
+      <li><b>Developers love the newcomers:</b> Svelte (<b class="n">59%</b>) and SvelteKit (<b class="n">64%</b>) are more admired than React (<b class="n">47%</b>) or Angular (<b class="n">42%</b>).</li>
+    </ul></div>
+  </div>
+  <p class="note">Node.js's dip to 33.9% in 2021 matches a change in how the question grouped technologies that year, not a real collapse.</p>
+</div></section>
+
+<!-- ============ B. DATABASES ============ -->
+<section id="db"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">B</div><div>
+    <h2>Databases: PostgreSQL takes the crown</h2>
+    <p>Share of respondents who did extensive development work with each database in the past year.</p>
+  </div></div>
+
+  <div class="grid2">
+    <div class="card"><h3>The big six, 2020–2026</h3><div class="sub">% of respondents</div><div class="chart tall"><canvas id="dbChart"></canvas></div></div>
+    <div class="card"><h3>PostgreSQL vs MySQL: the crossover</h3><div class="sub">percentage-point gap (PostgreSQL − MySQL)</div><div class="chart tall"><canvas id="gapChart"></canvas></div></div>
+  </div>
+  <div class="grid2" style="margin-top:24px">
+    <div class="card"><h3>New, developer-friendly databases are rising</h3><div class="sub">% of respondents · 2023–2026</div><div class="chart"><canvas id="newDbChart"></canvas></div></div>
+    <div class="card"><h3>2026: admired vs desired</h3><div class="sub">Desired = want to use next year · Admired = used and want to keep using</div><div class="chart"><canvas id="dbAdmChart"></canvas></div></div>
+  </div>
+
+  <div class="answer">
+    <div><h3>Similarities</h3><ul>
+      <li>Relational SQL databases dominated every year. PostgreSQL, MySQL, SQLite and SQL Server were always the top four or five.</li>
+      <li>SQL as a language stayed at roughly half of respondents (<b class="n">54.7%</b> in 2020 → <b class="n">58.4%</b> in 2026).</li>
+      <li>Oracle, Cassandra and IBM DB2 stayed niche the whole time.</li>
+    </ul></div>
+    <div><h3>Differences</h3><ul>
+      <li>MySQL led in 2020 with <b class="n">55.6%</b> but fell to <b class="n">35.1%</b>. PostgreSQL passed it in 2023 and kept climbing.</li>
+      <li>MongoDB, the poster child of NoSQL, slipped from <b class="n">26.4%</b> to <b class="n">19.0%</b>.</li>
+      <li>Redis rose from <b class="n">18.3%</b> to <b class="n">28.3%</b>. It's used for caching and, increasingly, for AI-agent memory (<b class="n">43%</b> of agent builders in 2025).</li>
+    </ul></div>
+    <div><h3>Main trends</h3><ul>
+      <li><b>PostgreSQL won.</b> It went from <b class="n">36.1%</b> to <b class="n">57.9%</b> and is the most admired (<b class="n">62%</b>) and most desired (<b class="n">44%</b>) database in 2026.</li>
+      <li><b>Lightweight and embedded:</b> SQLite reached a high of <b class="n">42.1%</b>. DuckDB grew from <b class="n">0.6%</b> to <b class="n">5.7%</b> in three years.</li>
+      <li><b>Postgres-as-a-service:</b> Supabase, built on Postgres, nearly tripled from <b class="n">2.8%</b> to <b class="n">7.7%</b>.</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<!-- ============ C. AI ============ -->
+<section id="ai"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">C</div><div>
+    <h2>AI: adoption up, enthusiasm down, then a recovery</h2>
+    <p>The 2020–2022 surveys asked nothing about AI tools. ChatGPT launched in November 2022, and the 2023 survey added an AI section.</p>
+  </div></div>
+
+  <div class="grid2">
+    <div class="card"><h3>Usage climbs while sentiment and trust slide</h3><div class="sub">% of respondents · 2023–2026</div><div class="chart tall"><canvas id="aiChart"></canvas></div></div>
+    <div class="card"><h3>"How well does AI handle complex tasks?"</h3><div class="sub">% of respondents answering</div><div class="chart tall"><canvas id="complexChart"></canvas></div></div>
+  </div>
+  <div class="grid2" style="margin-top:24px">
+    <div class="card"><h3>From chatbots to coding agents</h3><div class="sub">Most-used AI assistants: 2025 (agent users) vs 2026 (all coding-tool users)</div><div class="chart tall"><canvas id="toolChart"></canvas></div></div>
+    <div class="card"><h3>2026: what AI mistakes cost developers time</h3><div class="sub">% of respondents · select all that apply</div><div class="chart tall"><canvas id="mistakeChart"></canvas></div></div>
+  </div>
+  <div class="grid2" style="margin-top:24px">
+    <div class="card"><h3>2026: where AI is used (and refused)</h3><div class="sub">% who currently use AI for the task vs % who don't and don't plan to</div><div class="chart tall"><canvas id="taskChart"></canvas></div></div>
+    <div class="card"><h3>LLM vendors used for work, 2026</h3><div class="sub">% of respondents who used an LLM</div><div class="chart tall"><canvas id="llmChart"></canvas></div></div>
+  </div>
+
+  <div class="answer">
+    <div><h3>Similarities</h3><ul>
+      <li>Every AI year, writing and debugging code were the top uses. In 2024, <b class="n">82%</b> of AI users wrote code with it. In 2026, <b class="n">69%</b> generate code in a familiar area and <b class="n">64%</b> debug with it.</li>
+      <li>Trust stayed conditional. Fully trusting AI output never went above <b class="n">3%</b> (2023–2025). In 2026 only <b class="n">6.6%</b> trust it with important decisions.</li>
+      <li>Developers kept rejecting AI for deployment and planning. In 2025, <b class="n">76%</b> said they don't plan to use AI for deployment and monitoring.</li>
+    </ul></div>
+    <div><h3>Differences</h3><ul>
+      <li>Use more than doubled, from <b class="n">43.8%</b> (2023) to <b class="n">83%</b> (2026). <b class="n">73%</b> of coding-assistant users now use one daily.</li>
+      <li>Favorable sentiment fell from <b class="n">76%</b> to <b class="n">60%</b> (2023→2025), then recovered to <b class="n">62%</b>. Trust in accuracy fell from <b class="n">42%</b> to <b class="n">33%</b>.</li>
+      <li>The tools changed. In 2025 ChatGPT (<b class="n">82%</b>) and Copilot (<b class="n">68%</b>) led. In 2026 Claude Code (<b class="n">66%</b>) and Copilot (<b class="n">59%</b>) lead the coding-agent list.</li>
+    </ul></div>
+    <div><h3>Impact on developers</h3><ul>
+      <li><b>From sidekick to infrastructure:</b> <b class="n">31%</b> of daily users spend 4+ hours a day with AI.</li>
+      <li><b>Verification is the new job:</b> <b class="n">69%</b> lost time to "plausible but wrong code," and <b class="n">77%</b> run AI output locally before using it. Only <b class="n">10%</b> use it as-is.</li>
+      <li><b>Better at hard tasks:</b> "good or very good at complex tasks" rose from <b class="n">36%</b> (2024) to <b class="n">55%</b> (2026).</li>
+      <li><b>Skills anxiety:</b> <b class="n">17%</b> avoid AI out of fear of losing skills, the top reason for avoiding it.</li>
+    </ul></div>
+  </div>
+  <p class="note">Question wording changed over time. 2023–2025 asked about AI "in your development process" with a 5- or 6-point favorability scale. 2026 asked about AI tools "in your role at work" and redesigned the trust question. Lines across those years show direction, not exact like-for-like comparisons.</p>
+</div></section>
+
+<!-- ============ METHOD ============ -->
+<section id="method"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">§</div><div>
+    <h2>Method, caveats &amp; AI disclosure</h2>
+  </div></div>
+  <div class="grid2">
+    <div class="card">
+      <h3>Who answered</h3>
+      <div class="sub">Approximate total responses per survey, as stated by Stack Overflow</div>
+      <div class="chart" style="height:240px"><canvas id="respChart"></canvas></div>
+      <p class="note">The sample shrank by more than half after 2023, and the 2025–2026 samples lean toward experienced developers. Some jumps in 2025, like Python, SQL and Redis, partly reflect who answered.</p>
+    </div>
+    <div class="card">
+      <h3>Sources</h3>
+      <ul style="font-size:14px;padding-left:18px">
+        <li>Multi-year series for languages, databases and web frameworks: <a href="https://survey.stackoverflow.co/2026/technology/data">2026 Technology – Full data</a>, which publishes each year's percentages back to 2017/2018/2020.</li>
+        <li>AI: <a href="https://survey.stackoverflow.co/2023/#ai">2023</a>, <a href="https://survey.stackoverflow.co/2024/ai">2024</a>, <a href="https://survey.stackoverflow.co/2025/ai">2025</a>, <a href="https://survey.stackoverflow.co/2026/ai/data">2026</a> AI sections.</li>
+        <li>Year pages: <a href="https://survey.stackoverflow.co/2020">2020</a> · <a href="https://survey.stackoverflow.co/2021">2021</a> · <a href="https://survey.stackoverflow.co/2022/">2022</a> · <a href="https://survey.stackoverflow.co/2023/">2023</a> · <a href="https://survey.stackoverflow.co/2024/">2024</a> · <a href="https://survey.stackoverflow.co/2025/technology#most-popular-technologies">2025</a> · <a href="https://survey.stackoverflow.co/2026/technology/data">2026</a></li>
+      </ul>
+      <h3 style="margin-top:18px">AI disclosure</h3>
+      <p style="font-size:14px;margin:0">I used <b>Claude (Anthropic, Claude Opus 5.5 in Claude Code)</b> to pull the published numbers from the survey pages, draft the comparisons, and write this page's HTML, CSS and Chart.js code. I checked the numbers against the survey sites and reviewed the analysis. Charts are built with <a href="https://www.chartjs.org/">Chart.js 4</a>.</p>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">Anthony Bayate · TECH 3500 · Kean University · Data © Stack Overflow, used for educational analysis.</div></footer>
+
+<script>
+const YEARS=[2020,2021,2022,2023,2024,2025,2026];
+const C={orange:'#e8590c',blue:'#1f5fbf',green:'#2b8a3e',plum:'#862e9c',gold:'#c98a00',teal:'#0b7285',grey:'#8a857b',red:'#c92a2a',ink:'#1c1b19'};
+Chart.defaults.font.family='"IBM Plex Sans",system-ui,sans-serif';
+Chart.defaults.color='#4a4740';
+Chart.defaults.plugins.legend.labels.boxWidth=12;
+Chart.defaults.plugins.legend.labels.boxHeight=12;
+Chart.defaults.maintainAspectRatio=false;
+const pct=v=>v==null?'—':v.toFixed(1)+'%';
+const pctTip={callbacks:{label:c=>`${c.dataset.label}: ${pct(c.parsed.y ?? c.parsed.x)}`}};
+const yPct=(max)=>({beginAtZero:true,max,ticks:{callback:v=>v+'%'},grid:{color:'#ece7db'}});
+function line(id,series,max,labels=YEARS){
+  new Chart(document.getElementById(id),{type:'line',
+    data:{labels,datasets:series.map(([label,data,color,dash])=>({label,data,borderColor:color,backgroundColor:color,borderWidth:dash?2:3,borderDash:dash?[5,4]:[],pointRadius:3,tension:.25,spanGaps:true}))},
+    options:{interaction:{mode:'index',intersect:false},scales:{y:yPct(max),x:{grid:{display:false}}},plugins:{tooltip:pctTip}}});
+}
+function hbar(id,labels,sets,max){
+  new Chart(document.getElementById(id),{type:'bar',
+    data:{labels,datasets:sets.map(([label,data,color])=>({label,data,backgroundColor:color,borderRadius:2,barPercentage:.85,categoryPercentage:.8}))},
+    options:{indexAxis:'y',scales:{x:yPct(max),y:{grid:{display:false}}},plugins:{legend:{display:sets.length>1},tooltip:{callbacks:{label:c=>`${c.dataset.label}: ${pct(c.parsed.x)}`}}}}});
+}
+
+/* A. Web frameworks (Stack Overflow 2026 full-data trend table) */
+line('webChart',[
+  ['Node.js',[51.4,33.9,47.1,42.7,40.8,48.7,46.4],C.green],
+  ['React',[35.9,40.1,42.6,40.6,39.5,44.7,41.5],C.blue],
+  ['jQuery',[43.3,34.4,28.6,22.0,21.4,23.4,19.7],C.grey],
+  ['Angular',[25.1,23.0,20.4,17.5,17.1,18.2,16.0],C.red],
+  ['Next.js',[null,null,13.5,16.7,17.9,20.8,20.6],C.ink],
+  ['Express',[null,23.8,23.0,19.3,17.8,19.9,15.6],C.gold,true],
+  ['Vue.js',[17.3,19.0,18.8,16.4,15.4,17.6,17.2],C.teal,true],
+],60);
+line('langChart',[
+  ['JavaScript',[67.7,65.0,65.4,63.6,62.3,66.0,62.0],C.gold],
+  ['HTML/CSS',[63.1,56.1,55.1,53.0,52.9,61.9,58.2],C.orange],
+  ['SQL',[54.7,47.1,49.4,48.7,51.0,58.6,58.4],C.teal,true],
+  ['Python',[44.1,48.2,48.1,49.3,51.0,57.9,58.0],C.green],
+  ['TypeScript',[25.4,30.2,34.8,38.9,38.5,43.6,43.8],C.blue],
+  ['Rust',[5.1,8.3,9.3,13.1,12.6,14.9,18.0],C.plum,true],
+],75);
+line('riseChart',[
+  ['FastAPI',[null,3.9,6.0,7.4,9.9,14.8,18.5],C.teal],
+  ['Next.js',[null,null,13.5,16.7,17.9,20.8,20.6],C.ink],
+  ['Svelte',[null,2.8,4.6,6.6,6.5,7.2,7.8],C.orange],
+  ['Astro',[null,null,null,null,3.0,4.5,6.2],C.plum],
+  ['jQuery (for contrast)',[43.3,34.4,28.6,22.0,21.4,23.4,19.7],C.grey,true],
+],50);
+hbar('admiredWebChart',['SvelteKit','Svelte','Astro','ASP.NET Core','FastAPI','Vue.js','React','Node.js','Angular','Express','Next.js','jQuery'],
+  [['Admired',[64.4,59.4,58.8,58.0,51.3,47.2,46.7,46.1,42.1,39.8,39.3,26.6],C.orange]],80);
+
+/* B. Databases */
+line('dbChart',[
+  ['PostgreSQL',[36.1,40.4,43.6,45.6,48.7,55.6,57.9],C.blue],
+  ['MySQL',[55.6,50.2,46.9,41.1,40.3,40.5,35.1],C.orange],
+  ['SQLite',[31.2,32.2,32.0,30.9,33.1,37.5,42.1],C.teal],
+  ['MS SQL Server',[33.0,26.9,26.9,25.5,25.3,30.1,27.1],C.grey,true],
+  ['Redis',[18.3,20.7,22.1,20.4,20.0,28.0,28.3],C.red],
+  ['MongoDB',[26.4,27.7,28.3,25.5,24.8,24.0,19.0],C.green],
+],65);
+(()=>{const pg=[36.1,40.4,43.6,45.6,48.7,55.6,57.9],my=[55.6,50.2,46.9,41.1,40.3,40.5,35.1];
+  const gap=pg.map((v,i)=>+(v-my[i]).toFixed(1));
+  new Chart(document.getElementById('gapChart'),{type:'bar',data:{labels:YEARS,datasets:[{label:'PostgreSQL − MySQL',data:gap,backgroundColor:gap.map(g=>g>=0?C.blue:C.orange),borderRadius:2}]},
+    options:{scales:{y:{ticks:{callback:v=>(v>0?'+':'')+v+' pts'},grid:{color:'#ece7db'}},x:{grid:{display:false}}},plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`${c.parsed.y>0?'+':''}${c.parsed.y} pts`}}}}});})();
+line('newDbChart',[
+  ['Supabase',[null,null,null,2.8,4.0,6.0,7.7],C.green],
+  ['DuckDB',[null,null,null,0.6,1.4,3.3,5.7],C.gold],
+  ['Clickhouse',[null,null,null,1.1,1.7,2.4,3.6],C.plum],
+  ['Valkey',[null,null,null,null,null,2.4,5.0],C.teal],
+  ['Oracle (for contrast)',[16.5,12.6,11.5,9.8,10.1,10.6,9.4],C.grey,true],
+],20);
+hbar('dbAdmChart',['PostgreSQL','SQLite','Redis','MySQL','MS SQL Server','MongoDB','DuckDB','Valkey'],
+  [['Admired',[62.3,56.4,51.0,38.2,41.8,38.5,50.6,56.2],C.blue],['Desired',[43.9,28.8,20.5,15.3,12.6,11.4,6.7,5.7],C.gold]],70);
+
+/* C. AI */
+line('aiChart',[
+  ['Use AI tools',[43.8,61.8,78.5,82.8],C.blue],
+  ['Use or plan to use',[69.2,75.6,83.8,null],C.blue,true],
+  ['Favorable toward AI',[76.3,71.9,59.7,62.0],C.green],
+  ['Trust AI accuracy',[42.2,43.0,32.7,null],C.orange],
+],100,[2023,2024,2025,2026]);
+new Chart(document.getElementById('complexChart'),{type:'bar',
+  data:{labels:['2024','2025','2026'],datasets:[
+    {label:'Very well / good',data:[36.0,29.6,54.8],backgroundColor:C.green},
+    {label:'Neither',data:[20.8,14.1,14.4],backgroundColor:'#cfc8b8'},
+    {label:'Bad / very poor',data:[43.2,39.6,24.0],backgroundColor:C.red},
+    {label:"Don't use for complex / don't know",data:[0,16.8,6.9],backgroundColor:'#e6e1d6'}]},
+  options:{scales:{x:{stacked:true,grid:{display:false}},y:{stacked:true,max:100,ticks:{callback:v=>v+'%'},grid:{color:'#ece7db'}}},plugins:{tooltip:pctTip}}});
+hbar('toolChart',['ChatGPT','GitHub Copilot','Claude Code','Google Gemini','Microsoft Copilot','OpenAI Codex','Cursor','Google Antigravity'],
+  [['2025',[81.7,67.9,40.8,47.4,31.3,null,null,null],C.grey],['2026',[null,58.7,65.5,null,null,29.5,25.5,16.0],C.orange]],90);
+hbar('mistakeChart',['Plausible but wrong code','Hard-to-review generated code','Missing context','Hallucinated package/config','Stale internal knowledge','Outdated APIs','Poor debugging path','Security/privacy issue'],
+  [['Cost time',[69.3,54.2,49.3,45.1,38.7,33.9,24.7,23.5],C.red]],80);
+hbar('taskChart',['Code (familiar area)','Debugging / refactoring','Straightforward questions','Writing tests','Code (unfamiliar area)','Documentation','Code review','Deploying to production','Emails & messages'],
+  [['Currently use AI',[69.3,63.8,59.4,58.1,56.0,51.1,40.5,19.9,23.5],C.blue],['Don\'t use & don\'t plan to',[9.0,8.8,16.5,8.5,12.3,16.3,22.6,36.0,45.9],C.grey]],80);
+hbar('llmChart',['Anthropic','OpenAI','Google AI','Microsoft','DeepSeek','Alibaba Qwen','Mistral AI','xAI','Meta AI'],
+  [['Used',[74.6,74.3,54.5,26.4,18.9,10.1,9.8,7.6,6.3],C.plum]],85);
+
+/* Respondents */
+new Chart(document.getElementById('respChart'),{type:'bar',
+  data:{labels:YEARS,datasets:[{label:'Responses',data:[65000,80000,70000,89184,65000,49009,30903],backgroundColor:C.ink,borderRadius:2}]},
+  options:{scales:{y:{ticks:{callback:v=>(v/1000)+'K'},grid:{color:'#ece7db'}},x:{grid:{display:false}}},plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.parsed.y.toLocaleString()+' responses'}}}}});
+</script>
+</body>
+</html>

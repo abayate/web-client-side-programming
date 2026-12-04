@@ -27,6 +27,7 @@ Coursework by **Anthony Bayate**, Kean University. Every lab, assignment and pro
 | 12 | [Python + OpenAI notebook](12-python-openai-notebook/) | Jupyter notebook working with the OpenAI API from Python (text, images and audio) | Python, OpenAI |
 | 13 | [Lab 8: ADK blogger agent](13-lab8-adk-blogger-agent/) | A multi-agent blogger (planner and writer loop agents with validators) | Python, Google ADK |
 | 14 | [Kaggle AI Agents course](14-kaggle-ai-agents-course/) | Setup and progress for Google's 5-Day AI Agents Intensive | Antigravity, AI Studio |
+| 15 | [Stack Overflow survey trends](15-so-survey-trends/) | Web technologies, databases and AI in the 2020–2026 Stack Overflow Developer Surveys, with charts of the real numbers ([live page](https://abayate.github.io/web-client-side-programming/15-so-survey-trends/)) | HTML, Chart.js |
 | P1 | [**StudyPilot**](project-1-studypilot/) | AI study-planning agent (see above) | Express, Gemini |
 
 ## Running things
