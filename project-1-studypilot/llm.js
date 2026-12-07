@@ -37,7 +37,7 @@ export function makeBudget({ maxCalls = 12, maxMs = 50_000 } = {}) {
 export async function generate(req, budget) {
   if (budget) {
     if (budget.calls >= budget.maxCalls) throw new BudgetError(`call budget used (${budget.maxCalls} model calls)`);
-    if (budget.msLeft() < 4000) throw new BudgetError(`time budget used (${Math.round(budget.maxMs / 1000)} s)`);
+    if (budget.msLeft() < 11_000) throw new BudgetError(`time budget used (${Math.round(budget.maxMs / 1000)} s)`);
   }
   let lastErr;
   const tStart = Date.now();
@@ -47,7 +47,7 @@ export async function generate(req, budget) {
     for (let attempt = 0; attempt < 2; attempt++) {
       const t0 = Date.now();
       const cap = model === models[0] && models.length > 1 ? CALL_TIMEOUT_MS.primary : CALL_TIMEOUT_MS.fallback;
-      const timeout = Math.max(5000, Math.min(cap, budget ? budget.msLeft() - 2000 : cap));
+      const timeout = Math.max(10_000, Math.min(cap, budget ? budget.msLeft() - 2000 : cap));
       try {
         if (budget) budget.attempts = (budget.attempts || 0) + 1;
         const res = await client().models.generateContent({ model, ...req, config: { ...req.config, httpOptions: { timeout } } });
@@ -60,7 +60,7 @@ export async function generate(req, budget) {
         console.log(`[gemini] ${model} failed in ${Date.now() - t0}ms: ${e.message.slice(0, 120)}`);
         if (/\b(429|504)\b|quota|RESOURCE_EXHAUSTED|DEADLINE_EXCEEDED|timeout|timed out|abort/i.test(e.message)) { parkedUntil.set(model, Date.now() + PARK_MS); break; }
         if (!/\b(503|500)\b|UNAVAILABLE|overloaded|high demand/i.test(e.message)) throw e;
-        if (budget && budget.msLeft() < 4000) throw new BudgetError('time budget used during retries');
+        if (budget && budget.msLeft() < 11_000) throw new BudgetError('time budget used during retries');
         await sleep(1200);
       }
     }
