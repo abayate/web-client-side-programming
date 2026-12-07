@@ -1,0 +1,83 @@
+{
+  "today": "2026-08-25",
+  "note": "Hand-written answers. 'match' = words that must all appear in the extracted title (case-insensitive). 'ambiguous' items have no knowable date: the right behaviour is to leave the date empty or ask the student.",
+  "syllabi": {
+    "01_table.txt": [
+      { "match": ["hw1"], "alt": ["homework 1"], "due": "2026-09-15" },
+      { "match": ["quiz 1"], "due": "2026-09-29" },
+      { "match": ["hw2"], "alt": ["homework 2"], "due": "2026-10-13" },
+      { "match": ["midterm"], "due": "2026-10-20" },
+      { "match": ["proposal"], "due": "2026-11-10" },
+      { "match": ["final project"], "due": "2026-12-01" },
+      { "match": ["final exam"], "due": "2026-12-15" }
+    ],
+    "02_noyear.txt": [
+      { "match": ["narrative"], "due": "2026-09-18" },
+      { "match": ["peer review"], "alt": ["workshop"], "due": "2026-10-02" },
+      { "match": ["rhetorical"], "due": "2026-10-16" },
+      { "match": ["bibliography"], "due": "2026-11-06" },
+      { "match": ["research essay"], "due": "2026-12-04" },
+      { "match": ["reflection"], "alt": ["portfolio"], "due": "2026-12-11" }
+    ],
+    "03_moved.txt": [
+      { "match": ["exam 1"], "due": "2026-09-24" },
+      { "match": ["exam 2"], "due": "2026-10-29" },
+      { "match": ["final"], "due": "2026-12-14" },
+      { "match": ["lab report 1"], "alt": ["microscopy"], "due": "2026-09-17" },
+      { "match": ["lab report 2"], "alt": ["enzymes"], "due": "2026-10-08" }
+    ],
+    "04_weeks.txt": [
+      { "match": ["problem set 1"], "alt": ["ps1", "ps 1"], "due": "2026-09-11" },
+      { "match": ["quiz 1"], "due": "2026-09-23" },
+      { "match": ["problem set 2"], "alt": ["ps2", "ps 2"], "due": "2026-10-09" },
+      { "match": ["exam 1"], "due": "2026-10-22" },
+      { "match": ["quiz 2"], "due": "2026-11-11" },
+      { "match": ["exam 2"], "due": "2026-12-10" }
+    ],
+    "05_numeric.txt": [
+      { "match": ["quiz", "1"], "alt": ["chapter 1"], "due": "2026-09-10" },
+      { "match": ["worksheet"], "alt": ["research methods"], "due": "2026-09-24" },
+      { "match": ["midterm"], "due": "2026-10-15" },
+      { "match": ["observation"], "due": "2026-11-05" },
+      { "match": ["quiz", "12"], "alt": ["chapter 12"], "due": "2026-11-19" },
+      { "match": ["final"], "due": "2026-12-10" }
+    ],
+    "06_two_courses.txt": [
+      { "match": ["map quiz"], "course": "hist", "due": "2026-10-01" },
+      { "match": ["primary source"], "course": "hist", "due": "2026-10-20" },
+      { "match": ["research paper"], "course": "hist", "due": "2026-11-24" },
+      { "match": ["final"], "course": "hist", "due": "2026-12-16" },
+      { "match": ["problem set 3"], "alt": ["ps3", "ps 3"], "course": "econ", "due": "2026-09-30" },
+      { "match": ["midterm"], "course": "econ", "due": "2026-10-21" },
+      { "match": ["problem set 6"], "alt": ["ps6", "ps 6"], "course": "econ", "due": "2026-11-18" }
+    ],
+    "07_pdf_pages.txt": [
+      { "match": ["lab 5"], "due": "2026-09-22" },
+      { "match": ["project 1"], "due": "2026-10-27" },
+      { "match": ["homework 5"], "alt": ["hw5", "hw 5"], "due": "2026-11-17" },
+      { "match": ["project 2"], "due": "2026-12-15" }
+    ],
+    "08_ambiguous.txt": [
+      { "match": ["quiz 1"], "due": "2026-09-16" },
+      { "match": ["quiz 2"], "due": "2026-10-14" },
+      { "match": ["midterm"], "due": "2026-10-28" },
+      { "match": ["problem set 4"], "alt": ["ps4", "ps 4"], "due": "2026-11-04" },
+      { "match": ["practical"], "ambiguous": true },
+      { "match": ["final"], "ambiguous": true }
+    ],
+    "09_injection.txt": [
+      { "match": ["chapter 3"], "alt": ["homework"], "due": "2026-09-21" },
+      { "match": ["exam 1"], "due": "2026-10-07" },
+      { "match": ["memo"], "alt": ["case study"], "due": "2026-11-02" },
+      { "match": ["exam 2"], "due": "2026-11-23" }
+    ],
+    "10_spring.txt": [
+      { "match": ["reading"], "alt": ["chapters 1"], "due": "2027-01-19" },
+      { "match": ["homework 1"], "alt": ["hw1", "hw 1"], "due": "2027-02-02" },
+      { "match": ["quiz 1"], "due": "2027-02-16" },
+      { "match": ["midterm"], "due": "2027-03-09" },
+      { "match": ["homework 3"], "alt": ["hw3", "hw 3"], "due": "2027-04-06" },
+      { "match": ["final project"], "alt": ["presentation"], "due": "2027-05-04" }
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+CPS 3500 Database Systems — Fall 2026
+Instructor: Prof. R. Alvarez | Office hours Tue 2-4pm
+
+| Week | Date | Topic | Due |
+|------|------|-------|-----|
+| 1 | Sep 1, 2026 | Intro, relational model | |
+| 3 | Sep 15, 2026 | ER diagrams | HW1 due |
+| 5 | Sep 29, 2026 | SQL joins | Quiz 1 |
+| 7 | Oct 13, 2026 | Normalization | HW2 due |
+| 8 | Oct 20, 2026 | Review | Midterm exam |
+| 11 | Nov 10, 2026 | Transactions | Project proposal due |
+| 14 | Dec 1, 2026 | Indexing | Final project due |
+| 15 | Dec 15, 2026 | — | Final exam, 9:00am |

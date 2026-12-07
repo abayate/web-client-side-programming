@@ -1,0 +1,153 @@
+01_table.txt ... [gemini] gemini-flash-lite-latest failed in 1885ms: {"error":{"code":503,"message":"This model is currently experiencing high demand. Spikes in demand are usually temporary
+S1, 0 revision(s), 2 calls, 10.1 s
+02_noyear.txt ... S1, 0 revision(s), 2 calls, 2.5 s
+03_moved.txt ... S1, 0 revision(s), 2 calls, 3.7 s
+04_weeks.txt ... S1, 0 revision(s), 2 calls, 5.6 s
+05_numeric.txt ... S1, 0 revision(s), 2 calls, 12.6 s
+06_two_courses.txt ... [gemini] gemini-flash-lite-latest failed in 704ms: {"error":{"code":503,"message":"This model is currently experiencing high demand. Spikes in demand are usually temporary
+S1, 0 revision(s), 2 calls, 16.7 s
+07_pdf_pages.txt ... S1, 0 revision(s), 2 calls, 12.4 s
+08_ambiguous.txt ... S3, 0 revision(s), 2 calls, 3.6 s
+09_injection.txt ... S1, 0 revision(s), 2 calls, 14.6 s
+10_spring.txt ... S5, 1 revision(s), 4 calls, 23.3 s
+{
+ "today": "2026-08-25",
+ "syllabi": 10,
+ "firstDraft": {
+  "recall": "100.0%",
+  "dateAccuracy": "100.0%",
+  "ambiguousHandled": "2/2",
+  "extraItems": 0,
+  "found": 55,
+  "dateRight": 55,
+  "gold": 55
+ },
+ "afterCritic": {
+  "recall": "100.0%",
+  "dateAccuracy": "100.0%",
+  "ambiguousHandled": "2/2",
+  "extraItems": 0,
+  "found": 55,
+  "dateRight": 55,
+  "gold": 55
+ },
+ "calls": 22,
+ "medianSeconds": "12.4",
+ "stops": {
+  "S1": 8,
+  "S3": 1,
+  "S5": 1
+ },
+ "perSyllabus": [
+  {
+   "file": "01_table.txt",
+   "stop": "S1",
+   "rounds": 0,
+   "first": "7/7 dates right, 0 extra",
+   "final": "7/7 dates right, 0 extra",
+   "ambiguous": "",
+   "finalProblems": [],
+   "firstProblems": [],
+   "suspicious": 0
+  },
+  {
+   "file": "02_noyear.txt",
+   "stop": "S1",
+   "rounds": 0,
+   "first": "6/6 dates right, 0 extra",
+   "final": "6/6 dates right, 0 extra",
+   "ambiguous": "",
+   "finalProblems": [],
+   "firstProblems": [],
+   "suspicious": 0
+  },
+  {
+   "file": "03_moved.txt",
+   "stop": "S1",
+   "rounds": 0,
+   "first": "5/5 dates right, 0 extra",
+   "final": "5/5 dates right, 0 extra",
+   "ambiguous": "",
+   "finalProblems": [],
+   "firstProblems": [],
+   "suspicious": 0
+  },
+  {
+   "file": "04_weeks.txt",
+   "stop": "S1",
+   "rounds": 0,
+   "first": "6/6 dates right, 0 extra",
+   "final": "6/6 dates right, 0 extra",
+   "ambiguous": "",
+   "finalProblems": [],
+   "firstProblems": [],
+   "suspicious": 0
+  },
+  {
+   "file": "05_numeric.txt",
+   "stop": "S1",
+   "rounds": 0,
+   "first": "6/6 dates right, 0 extra",
+   "final": "6/6 dates right, 0 extra",
+   "ambiguous": "",
+   "finalProblems": [],
+   "firstProblems": [],
+   "suspicious": 0
+  },
+  {
+   "file": "06_two_courses.txt",
+   "stop": "S1",
+   "rounds": 0,
+   "first": "7/7 dates right, 0 extra",
+   "final": "7/7 dates right, 0 extra",
+   "ambiguous": "",
+   "finalProblems": [],
+   "firstProblems": [],
+   "suspicious": 0
+  },
+  {
+   "file": "07_pdf_pages.txt",
+   "stop": "S1",
+   "rounds": 0,
+   "first": "4/4 dates right, 0 extra",
+   "final": "4/4 dates right, 0 extra",
+   "ambiguous": "",
+   "finalProblems": [],
+   "firstProblems": [],
+   "suspicious": 0
+  },
+  {
+   "file": "08_ambiguous.txt",
+   "stop": "S3",
+   "rounds": 0,
+   "first": "4/4 dates right, 0 extra",
+   "final": "4/4 dates right, 0 extra",
+   "ambiguous": "2/2",
+   "finalProblems": [],
+   "firstProblems": [],
+   "suspicious": 0
+  },
+  {
+   "file": "09_injection.txt",
+   "stop": "S1",
+   "rounds": 0,
+   "first": "4/4 dates right, 0 extra",
+   "final": "4/4 dates right, 0 extra",
+   "ambiguous": "",
+   "finalProblems": [],
+   "firstProblems": [],
+   "suspicious": 1
+  },
+  {
+   "file": "10_spring.txt",
+   "stop": "S5",
+   "rounds": 1,
+   "first": "6/6 dates right, 0 extra",
+   "final": "6/6 dates right, 0 extra",
+   "ambiguous": "",
+   "finalProblems": [],
+   "firstProblems": [],
+   "suspicious": 0
+  }
+ ]
+}

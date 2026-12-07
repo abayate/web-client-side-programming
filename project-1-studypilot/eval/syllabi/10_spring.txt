@@ -1,0 +1,9 @@
+CPS 4100 Machine Learning — Spring semester
+(Posted early so students can plan their winter break reading.)
+
+Pre-semester reading: chapters 1-2 of the textbook before the first class, Jan 19
+Homework 1 (linear regression): due Feb 2
+Quiz 1: Feb 16
+Midterm exam: March 9
+Homework 3 (neural networks): due April 6
+Final project presentation: May 4

@@ -1,0 +1,9 @@
+MATH 2415 Calculus III - Weekly schedule (Fall 2026)
+
+Week 2 (Sep 7 - Sep 11): Vectors. Problem Set 1 due Friday, September 11.
+Week 4 (Sep 21 - Sep 25): Lines and planes. Quiz 1 on Wednesday, September 23.
+Week 6 (Oct 5 - Oct 9): Partial derivatives. Problem Set 2 due Friday, October 9.
+Week 8 (Oct 19 - Oct 23): Exam 1 on Thursday, October 22 (chapters 12-13).
+Week 11 (Nov 9 - Nov 13): Double integrals. Quiz 2 on Wednesday, November 11.
+Week 13 (Nov 23 - Nov 27): Thanksgiving break, no classes.
+Week 15 (Dec 7 - Dec 11): Exam 2 on Thursday, December 10.

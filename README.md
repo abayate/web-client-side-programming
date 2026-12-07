@@ -2,9 +2,9 @@
 
 Coursework by **Anthony Bayate**, Kean University. Every lab, assignment and project I built for the class is collected here, in the order I did them.
 
-## Featured: Project #1, StudyPilot
+## Featured: Projects #1 and #2, StudyPilot → StudyPilot Team
 
-**[StudyPilot](project-1-studypilot/)** is an AI study-planning agent. You give it a syllabus (paste it or upload a PDF) and the agent pulls out every deadline, builds a day-by-day study plan, quizzes you, and re-plans when a quiz shows a weak topic. It runs on Node.js/Express with Google Gemini tool calling.
+**[StudyPilot Team](project-1-studypilot/)** (Project #2) is a team of five AI agents (a coordinator, an extractor, a planner, a tutor and a critic) that check each other's work. It turns syllabi and lecture notes into a verified deadline list, a study plan across courses and cited quizzes, and the repo includes an accuracy eval and a 10-attack prompt-injection suite. It grew out of **StudyPilot** (Project #1, git tag `project-1-final`), a single AI study-planning agent. You give it a syllabus (paste it or upload a PDF) and the agent pulls out every deadline, builds a day-by-day study plan, quizzes you, and re-plans when a quiz shows a weak topic. It runs on Node.js/Express with Google Gemini tool calling.
 
 - Live app: https://studypilot-ab.vercel.app
 - Write-up: [`project-1-studypilot/report/`](project-1-studypilot/report/)
@@ -28,7 +28,7 @@ Coursework by **Anthony Bayate**, Kean University. Every lab, assignment and pro
 | 13 | [Lab 8: ADK blogger agent](13-lab8-adk-blogger-agent/) | A multi-agent blogger (planner and writer loop agents with validators) | Python, Google ADK |
 | 14 | [Kaggle AI Agents course](14-kaggle-ai-agents-course/) | Setup and progress for Google's 5-Day AI Agents Intensive | Antigravity, AI Studio |
 | 15 | [Stack Overflow survey trends](15-so-survey-trends/) | Web technologies, databases and AI in the 2020–2026 Stack Overflow Developer Surveys, with charts of the real numbers ([live page](https://abayate.github.io/web-client-side-programming/15-so-survey-trends/)) | HTML, Chart.js |
-| P1 | [**StudyPilot**](project-1-studypilot/) | AI study-planning agent (see above) | Express, Gemini |
+| P1/P2 | [**StudyPilot Team**](project-1-studypilot/) | Multi-agent study planner with critic loop, evals and injection tests (see above) | Express, Gemini |
 
 ## Running things
 

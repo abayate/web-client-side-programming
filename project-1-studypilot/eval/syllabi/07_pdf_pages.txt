@@ -1,0 +1,18 @@
+[page 1]
+TECH 3500 Web Client-Side Programming
+Kean University · Fall 2026 · Course syllabus
+
+Grading
+Labs 30% · Homework 20% · Project 1 15% · Project 2 30% · Participation 5%
+
+[page 2]
+Schedule of major deliverables
+Lab 5 (AI web apps) is due on September 22, 2026.
+Project 1 (agentic app research) is due October 27, 2026.
+Homework 5 (React chatbot) is due November 17, 2026.
+Project 2 (deployed agentic web app) is due December 15, 2026, and is presented
+live in class that day.
+
+[page 3]
+Policies
+Late labs lose 10% per day. Academic integrity rules apply to AI tools as well.
