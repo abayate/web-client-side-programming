@@ -7,7 +7,7 @@ Coursework by **Anthony Bayate**, Kean University. Every lab, assignment and pro
 **[StudyPilot Team](project-1-studypilot/)** (Project #2) is a team of five AI agents (a coordinator, an extractor, a planner, a tutor and a critic) that check each other's work. It turns syllabi and lecture notes into a verified deadline list, a study plan across courses and cited quizzes, and the repo includes an accuracy eval and a 10-attack prompt-injection suite. It grew out of **StudyPilot** (Project #1, git tag `project-1-final`), a single AI study-planning agent. You give it a syllabus (paste it or upload a PDF) and the agent pulls out every deadline, builds a day-by-day study plan, quizzes you, and re-plans when a quiz shows a weak topic. It runs on Node.js/Express with Google Gemini tool calling.
 
 - Live app: https://studypilot-ab.vercel.app
-- Write-up: [`project-1-studypilot/report/`](project-1-studypilot/report/)
+- Write-ups: [`project-1-studypilot/report/`](project-1-studypilot/report/) (Project #1 LaTeX report and the Project #2 PDF)
 
 ## All projects
 
